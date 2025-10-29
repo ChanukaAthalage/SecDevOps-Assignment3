@@ -1,0 +1,13 @@
+clair:
+  database:
+    type: pgsql
+    options:
+      source: postgres://clairuser:clairpass@postgres:5432/clair6000?sslmode=disable
+      cachesize: 16384
+
+  api:
+    port: 6063
+    healthport: 6061
+
+  updater:
+    interval: 1h

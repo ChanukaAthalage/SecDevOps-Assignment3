@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  # Run PostgreSQL database for Clair
+  postgres:
+    image: postgres:13-alpine
+    container_name: clair-postgres
+    environment:
+      - POSTGRES_USER=clairuser
+      - POSTGRES_PASSWORD=clairpass
+      - POSTGRES_DB=clair6000
+    # Enable MD5 password encryption for Clair
+    command: ["postgres", "-c", "password_encryption=md5"]
+    volumes:
+      - clair_db_data:/var/lib/postgresql/data
+    restart: always
+    ports:
+      - "5432:5432"
+
+  # Run Clair Vulnerability Scanner
+  clair:
+    image: arminc/clair-local-scan:latest
+    container_name: clair
+    depends_on:
+      - postgres
+    environment:
+      - CLAIR_CONF=/config/config.yaml
+      - DATABASE_SOURCE=postgres://clairuser:clairpass@postgres:5432/clair6000?sslmode=disable
+    volumes:
+      - ./config:/config
+    ports:
+      - "6063:6063"   # Clair API endpoint
+      - "6061:6061"   # Health/Notifier endpoint
+    restart: always
+
+volumes:
+  clair_db_data:

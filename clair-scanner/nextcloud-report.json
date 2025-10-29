@@ -1,0 +1,5 @@
+2025-10-14 15:35:50.910717 D | config: No config file used
+2025-10-14 15:35:50.911833 D | dockercli: docker image to save: nextcloud:apache
+2025-10-14 15:35:50.912031 D | dockercli: saving in: /tmp/clairctl/nextcloud/blobs
+client quit unexpectedly
+2025-10-14 15:37:16.199508 C | cmd: retrieving manifest for "nextcloud:apache": invalid checksum digest format

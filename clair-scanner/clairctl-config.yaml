@@ -1,0 +1,4 @@
+clair:
+  api_addr: "http://localhost:6063"
+  timeout: 300s
+  insecure_tls: true
